@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:developer.intuit.com)",
+      "WebSearch",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:pypi.org)",
+      "WebFetch(domain:coefficient.io)",
+      "WebFetch(domain:help.developer.intuit.com)",
+      "WebFetch(domain:www.gnu.org)",
+      "Bash(composer install:*)",
+      "Bash(./bin/qbomigrate:*)",
+      "Bash(php -l:*)",
+      "Bash(ls:*)",
+      "Bash(ffmpeg:*)",
+      "Bash(file:*)",
+      "WebFetch(domain:quickbooks.intuit.com)",
+      "Bash(for f in /Users/douggreen/src/qbomigrate/src/Entity/*.php /Users/douggreen/src/qbomigrate/src/Export/*.php)",
+      "Bash(do php -l \"$f\")",
+      "Bash(done)",
+      "Bash(wc:*)",
+      "Bash(grep:*)",
+      "Bash(for:*)",
+      "Bash(do sed -i '' 's/ *$//' \"$f\")",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
+    ]
+  }
+}

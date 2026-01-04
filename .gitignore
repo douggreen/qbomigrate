@@ -1,0 +1,25 @@
+# Dependencies
+/vendor/
+
+# Environment (secrets)
+.env
+
+# Exported data (may contain sensitive info)
+/data/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# PHP
+composer.lock
+*.phar
+
+# Logs
+*.log

@@ -1,0 +1,57 @@
+#!/usr/bin/env php
+<?php
+
+/**
+ * QBO Migrate CLI - Migrate data between QuickBooks Online accounts.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+declare(strict_types=1);
+
+// Find the Composer autoloader.
+$autoloadPaths = [
+    __DIR__ . '/../vendor/autoload.php',
+    __DIR__ . '/../../../autoload.php',
+];
+
+$autoloaderFound = FALSE;
+foreach ($autoloadPaths as $autoloadPath) {
+    if (file_exists($autoloadPath)) {
+        require $autoloadPath;
+        $autoloaderFound = TRUE;
+        break;
+    }
+}
+
+if (!$autoloaderFound) {
+    fwrite(STDERR, "Composer autoloader not found. Run 'composer install' first.\n");
+    exit(1);
+}
+
+use Dotenv\Dotenv;
+use QboMigrate\Command\AuthCommand;
+use QboMigrate\Command\ExportCommand;
+use QboMigrate\Command\ImportCommand;
+use Symfony\Component\Console\Application;
+
+// Load environment variables from .env if it exists.
+$projectRoot = dirname(__DIR__);
+if (file_exists($projectRoot . '/.env')) {
+    $dotenv = Dotenv::createImmutable($projectRoot);
+    $dotenv->load();
+}
+
+// Create the console application.
+$application = new Application('QBO Migrate', '1.0.0');
+
+// Register commands.
+$application->add(new AuthCommand());
+$application->add(new ExportCommand());
+$application->add(new ImportCommand());
+
+// Run the application.
+$application->run();
